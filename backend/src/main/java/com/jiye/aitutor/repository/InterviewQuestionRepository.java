@@ -1,0 +1,8 @@
+package com.jiye.aitutor.repository;
+import com.jiye.aitutor.entity.InterviewQuestion;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+public interface InterviewQuestionRepository extends JpaRepository<InterviewQuestion, Long> {
+    List<InterviewQuestion> findBySessionIdOrderByOrderIndexAsc(Long sessionId);
+    int countBySessionId(Long sessionId);
+}

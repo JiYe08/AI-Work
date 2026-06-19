@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-interview-tutor
+  datasource:
+    url: jdbc:h2:mem:aitutor
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+
+jwt:
+  secret: JiYe08-AiTutor-SuperSecretKey-2026-MustBe256BitsLong!!
+  expiration: 86400000
+
+ai:
+  api:
+    key: ${AI_API_KEY:your-api-key-here}
+    url: https://api.deepseek.com/v1/chat/completions
+    model: deepseek-chat
